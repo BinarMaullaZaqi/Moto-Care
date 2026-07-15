@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoCare - Pengingat Servis & AI Diagnosis Mandiri</title>
+  <!-- Tailwind is avoided unless requested; using customized Vanilla CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN for beautiful and crisp modern vector icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Smart Phone Shell Wrapper -->
+  <div class="phone-frame">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <h1 class="brand-name">Moto<span>Care</span></h1>
+      </div>
+      
+      <div class="active-bike-pill" id="header-bike-pill">
+        <i data-lucide="bike"></i>
+        <span id="active-bike-name">Memuat...</span>
+      </div>
+    </header>
+
+    <!-- Main Content Area (Scrollable) -->
+    <main class="app-content">
+
+      <!-- ========================================== -->
+      <!-- DASHBOARD TAB -->
+      <!-- ========================================== -->
+      <section id="dashboard-tab" class="tab-content active">
+        <div class="welcome-hero">
+          <h2>Dashboard Kendaraan</h2>
+          <p>Kondisi motor terkinian Anda yang diproses otomatis.</p>
+        </div>
+
+        <!-- Circular Overall Health Status -->
+        <div class="card-glass status-ring-container">
+          <div class="circular-progress">
+            <svg>
+              <circle class="bg-circle" cx="85" cy="85" r="75"></circle>
+              <circle class="progress-circle" cx="85" cy="85" r="75"></circle>
+            </svg>
+            <div class="progress-value">
+              <span class="percent">--%</span>
+              <span class="label">Kesehatan</span>
+            </div>
+          </div>
+          <div class="status-summary-text">Memuat status...</div>
+          <div class="odometer-badge">
+            <i data-lucide="milestone" style="display:inline-block; font-size:12px; vertical-align:middle; margin-right:4px;"></i>
+            Odo: <span id="odo-text">0 KM</span>
+          </div>
+        </div>
+
+        <!-- Quick Statistics Grid -->
+        <div class="stats-grid">
+          <div class="card-glass stat-item orange">
+            <i data-lucide="alert-circle"></i>
+            <span class="stat-title">Pengingat Aktif</span>
+            <span class="stat-value" id="stat-reminders-count">0</span>
+          </div>
+          <div class="card-glass stat-item cyan">
+            <i data-lucide="activity"></i>
+            <span class="stat-title">Skor Mesin</span>
+            <span class="stat-value" id="stat-health-score">--%</span>
+          </div>
+          <div class="card-glass stat-item" style="grid-column: span 2;">
+            <i data-lucide="bike" style="color: var(--accent-cyan);"></i>
+            <span class="stat-title">Motor Aktif</span>
+            <span class="stat-value" id="stat-active-bike" style="font-size:14px; margin-top:2px;">-</span>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+              Odometer: <span id="stat-odo" style="color:var(--text-primary); font-weight:600;">-</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Upcoming Maintenance Alerts List -->
+        <div class="dashboard-section-header">
+          <h3>Pemberitahuan Servis</h3>
+          <a id="btn-trigger-odo"><i data-lucide="edit-3" style="font-size:12px; display:inline-block; vertical-align:middle; margin-right:3px;"></i>Update Odo</a>
+        </div>
+        
+        <div class="card-glass" style="padding: 10px 20px;">
+          <div id="upcoming-alerts-list">
+            <!-- Dynamic alerts go here -->
+          </div>
+        </div>
+
+        <!-- Dashboard Action Buttons -->
+        <div class="dashboard-section-header" style="margin-top: 20px;">
+          <h3>Aksi Cepat</h3>
+        </div>
+        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+          <button class="btn-primary" id="btn-trigger-service" style="flex:1;">
+            <i data-lucide="plus-circle"></i> Catat Servis
+          </button>
+          <button class="btn-secondary" id="btn-view-logs" style="flex:1;">
+            <i data-lucide="history"></i> Riwayat Servis
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- AI DIAGNOSTICS TAB -->
+      <!-- ========================================== -->
+      <section id="diagnostics-tab" class="tab-content">
+        <div class="welcome-hero">
+          <h2>Diagnosis Mandiri AI</h2>
+          <p>Deteksi kerusakan motor Anda secara mandiri lewat chat interaktif.</p>
+        </div>
+
+        <!-- Interactive AI Chat Box -->
+        <div class="diagnostics-chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <!-- Chat bubble messages dynamically appended here -->
+          </div>
+          
+          <div class="chat-options-container" id="chat-options">
+            <!-- Dynamic buttons options for diagnostic questionnaire -->
+          </div>
+        </div>
+
+        <!-- Open saved diagnosis history -->
+        <button class="btn-secondary" id="btn-view-diagnosis-logs" style="margin-top: 8px;">
+          <i data-lucide="folder-heart"></i> Lihat Riwayat Diagnosis AI
+        </button>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- REMINDERS TAB -->
+      <!-- ========================================== -->
+      <section id="reminders-tab" class="tab-content">
+        <div class="welcome-hero">
+          <h2>Jadwal & Komponen</h2>
+          <p>Status keausan suku cadang berdasarkan odometer kendaraan.</p>
+        </div>
+
+        <button class="btn-primary" id="btn-add-service-log" style="margin-bottom: 20px;">
+          <i data-lucide="wrench"></i> Log Servis Baru
+        </button>
+
+        <div id="reminders-list">
+          <!-- Dynamic progress cards list (Engine Oil, Spark Plug, Brake Fluid, V-Belt, etc) -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- GARAGE TAB -->
+      <!-- ========================================== -->
+      <section id="garage-tab" class="tab-content">
+        <div class="welcome-hero">
+          <h2>Garasi Saya</h2>
+          <p>Kelola profil kendaraan dan parameter spesifikasi motor Anda.</p>
+        </div>
+
+        <div id="garage-bikes-list">
+          <!-- List of registered motorcycles -->
+        </div>
+
+        <button class="btn-primary" id="btn-add-bike-modal" style="margin-top: 10px;">
+          <i data-lucide="plus"></i> Tambah Motor Baru
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Tab Bar -->
+    <nav class="tab-bar">
+      <div class="tab-item active" data-tab="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </div>
+      <div class="tab-item" data-tab="diagnostics">
+        <i data-lucide="cpu"></i>
+        <span>Diagnosis AI</span>
+      </div>
+      <div class="tab-item" data-tab="reminders">
+        <i data-lucide="bell"></i>
+        <span>Pengingat</span>
+      </div>
+      <div class="tab-item" data-tab="garage">
+        <i data-lucide="bike"></i>
+        <span>Garasi</span>
+      </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- MODALS SECTION -->
+    <!-- ========================================== -->
+
+    <!-- Modal 1: Add Motorcycle -->
+    <div class="modal-overlay" id="modal-add-bike">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3>Tambah Motor Baru</h3>
+          <button class="modal-close-btn"><i data-lucide="x"></i></button>
+        </div>
+        <form id="form-add-bike">
+          <div class="form-group">
+            <label for="bike-brand">Merek Motor</label>
+            <input type="text" id="bike-brand" class="form-control" placeholder="Contoh: Honda, Yamaha, Suzuki, Kawasaki" required>
+          </div>
+          <div class="form-group">
+            <label for="bike-model">Model / Nama Motor</label>
+            <input type="text" id="bike-model" class="form-control" placeholder="Contoh: Beat, NMax, Vario, Ninja 250" required>
+          </div>
+          <div class="form-group">
+            <label for="bike-year">Tahun Pembuatan</label>
+            <input type="number" id="bike-year" class="form-control" placeholder="Contoh: 2022" min="1980" max="2030" required>
+          </div>
+          <div class="form-group">
+            <label for="bike-trans">Tipe Transmisi</label>
+            <select id="bike-trans" class="form-control" required>
+              <option value="matic">Automatic / Matic</option>
+              <option value="manual">Manual Kopling</option>
+              <option value="cub">Bebek / Cub</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bike-mileage">Odometer Saat Ini (KM)</label>
+            <input type="number" id="bike-mileage" class="form-control" placeholder="Contoh: 12500" min="0" required>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 10px;">Simpan Motor</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Update Odometer -->
+    <div class="modal-overlay" id="modal-update-odo">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3>Update Odometer Motor</h3>
+          <button class="modal-close-btn"><i data-lucide="x"></i></button>
+        </div>
+        <form id="form-update-odo">
+          <div class="form-group">
+            <label for="input-odo-current">Angka Odometer Terbaru (KM)</label>
+            <input type="number" id="input-odo-current" class="form-control" placeholder="Contoh: 12850" min="0" required>
+            <p style="font-size:10px; color: var(--text-muted); margin-top: 6px;">Update angka ini secara berkala agar pengingat suku cadang tetap akurat.</p>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 10px;">Perbarui Kilometer</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 3: Add Service Log -->
+    <div class="modal-overlay" id="modal-add-service">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3>Catat Penggantian / Servis</h3>
+          <button class="modal-close-btn"><i data-lucide="x"></i></button>
+        </div>
+        <form id="form-add-service">
+          <div class="form-group">
+            <label for="service-part-select">Komponen yang Diservis</label>
+            <select id="service-part-select" class="form-control" required>
+              <!-- Dynamic populated from app.js based on transmission -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="service-mileage">Odometer saat servis (KM)</label>
+            <input type="number" id="service-mileage" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="service-cost">Biaya (Rp)</label>
+            <input type="number" id="service-cost" class="form-control" placeholder="Contoh: 75000" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="service-date">Tanggal Servis</label>
+            <input type="date" id="service-date" class="form-control" required>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 10px;">Simpan Catatan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 4: History Logs Drawer -->
+    <div class="modal-overlay" id="modal-history-logs">
+      <div class="modal-container" style="max-height: 85%;">
+        <div class="modal-header">
+          <h3 id="history-title">Riwayat Kendaraan</h3>
+          <button class="modal-close-btn"><i data-lucide="x"></i></button>
+        </div>
+        <div id="history-logs-container" style="max-height: 500px; overflow-y: auto;">
+          <!-- Dynamically loaded log items -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Include core JS Logic -->
+  <script src="diagnostics.js"></script>
+  <script src="app.js"></script>
+  
+  <script>
+    // Initialize Lucide Icons after the DOM loads
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+
+    // We override switchTab in native JS to re-draw Lucide icons on tab switch
+    const originalSwitchTab = window.switchTab;
+    window.switchTab = function(tabName) {
+      if (typeof originalSwitchTab === 'function') {
+        originalSwitchTab(tabName);
+      }
+      setTimeout(() => {
+        lucide.createIcons();
+      }, 50);
+    }
+  </script>
+</body>
+</html>
